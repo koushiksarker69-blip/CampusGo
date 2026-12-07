@@ -1,0 +1,10 @@
+CAMPUSGO DATABASE / BUILD NOTES
+
+The new student-only workflow migration replaces the earlier starter ride read
+policy with a verified-driver ride visibility policy and adds admin access for
+Control Tower records. Apply migrations in the order listed in ADMIN_SETUP.txt.
+
+Do not rerun supabase/schema.sql over an existing database. Do not overwrite
+your existing Supabase environment variables. The supplied .env file is not
+included in this source ZIP; copy .env.example to .env and restore your own
+project URL and public anon/publishable key locally.

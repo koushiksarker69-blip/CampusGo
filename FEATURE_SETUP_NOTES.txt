@@ -1,0 +1,18 @@
+CAMPUSGO STUDENT-ONLY WORKFLOW UPDATE - 07 DEC 2026
+
+This version separates the three stakeholders:
+- Student Passenger (student ID verification required)
+- Student Driver (student ID plus driver/vehicle document verification required)
+- Admin (allowlisted email opens the Control Tower)
+
+See ADMIN_SETUP.txt for Supabase migration order, private Storage buckets, and
+admin allowlist setup. See README.md for local run instructions.
+
+Control Tower data refreshes through Supabase Realtime for profiles, vehicles,
+rides, seat requests, custom ride requests, payments, complaints and SOS reports.
+Its map displays stored pickup coordinates and is not live GPS tracking.
+
+Card payments are not processed until a secure payment gateway is configured.
+Cash, bKash and Nagad currently use manual payment-record/driver-confirmation
+workflows. Custom location requests allow drivers to respond with interest;
+they do not yet automatically create a confirmed ride record.

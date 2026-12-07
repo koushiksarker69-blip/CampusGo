@@ -1,0 +1,11 @@
+CAMPUSGO STUDENT ID + CAMPUSGO ID SETUP
+
+1. Apply supabase/migrations/20261207_student_only_roles_control_tower.sql first.
+2. Then run supabase/campusgo_identity_safety_migration.sql if CampusGo IDs are
+   not already configured.
+3. The platform now has Student Passenger and Student Driver account types only.
+   Both upload a student ID card for admin review. Student Drivers also submit
+   driving licence, NID, vehicle photo and vehicle registration papers.
+4. CampusGo IDs are public-facing identifiers; university ID numbers and
+   uploaded identity documents remain private verification information.
+5. See ADMIN_SETUP.txt for the admin allowlist and complete installation steps.

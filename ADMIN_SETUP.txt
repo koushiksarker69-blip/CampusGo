@@ -1,0 +1,55 @@
+CAMPUSGO - UPDATED STUDENT-ONLY WORKFLOW
+
+1) Install dependencies on your computer:
+   npm install
+
+2) Configure the public Supabase client keys:
+   Copy .env.example to .env and set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+   Never put a Supabase service-role/secret key in this frontend project.
+
+3) In Supabase SQL Editor, make sure your existing CampusGo feature migration
+   supabase/migrations/20261129_campusgo_features.sql has been applied. Then run:
+   supabase/migrations/20261207_student_only_roles_control_tower.sql
+   If you use CampusGo IDs, run supabase/campusgo_identity_safety_migration.sql
+   after the new role migration (so account_type exists first). Do not rerun the
+   old starter schema.sql over a database that already contains your data.
+
+4) Confirm these private Storage buckets exist: student-ids and driver-documents.
+   Also keep profile-photos if your current project uses it.
+
+5) Create the admin login:
+   - Register an account normally through CampusGo and confirm its email.
+   - In Supabase SQL Editor, run:
+       INSERT INTO public.campusgo_admins(email) VALUES ('your-admin-email@example.com');
+   - Sign in with that same email. It will open the Control Tower.
+   - Only add trusted administrator emails to this table.
+
+6) Start locally:
+   npm run dev
+   For a production build:
+   npm run build
+
+STAKEHOLDER WORKFLOW
+- Student Passenger: signs up, uploads a student ID, waits for admin approval,
+  then can browse rides, request seats, submit custom-location ride requests,
+  see accepted driver details, payments, history and Safety & Support.
+- Student Driver: signs up, uploads a student ID, then submits vehicle details,
+  vehicle photo, driving licence, NID and vehicle papers. Admin must approve the
+  student ID and vehicle before the driver can publish rides. Driver can view
+  ride requests, respond to custom-location requests, manage payment methods,
+  see accepted passenger contact details, history and support.
+- Admin: same sign-in form; email must be in campusgo_admins. The Control Tower
+  receives Supabase Realtime database changes and provides verification, user,
+  ride, seat-request, custom-request, payment, complaint and SOS oversight.
+
+IMPORTANT LIMITATIONS
+- The Control Tower map plots pickup coordinates already stored on ride records.
+  It is not continuous GPS tracking. Real-time driver GPS broadcasting still
+  needs an opt-in location publisher and active-trip location UI.
+- A driver response to a custom-location request currently indicates interest
+  and exposes contact details; it does not automatically create a confirmed ride.
+- Cash, bKash and Nagad are manual/payment-record workflows. Card is displayed
+  as unavailable until a payment gateway and server-side verification are added.
+- The project must be tested against your actual Supabase schema and policies
+  before production use. Do not upload real NID/licence/student ID images to a
+  public demo.
