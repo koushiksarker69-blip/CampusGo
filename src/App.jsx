@@ -1168,16 +1168,6 @@ if (existingRequest) {
 
     const seats = Number(filters.seats);
 
-
-if (
-  ride.travel_preference === 'students' &&
-  profile?.account_type !== 'student_driver'
-) {
-  setNotice('CampusGo rides are exclusively for verified students.');
-  return;
-}
-
-
     if (seats > Number(ride.available_seats)) {
       setNotice('Not enough seats are available.');
       return;
